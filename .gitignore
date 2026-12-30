@@ -1,0 +1,7 @@
+*.bak.*
+*.sha256
+reviewed.json
+KEV-REPORT-*.md
+__pycache__/
+*.pyc
+.DS_Store
