@@ -5,3 +5,4 @@ KEV-REPORT-*.md
 __pycache__/
 *.pyc
 .DS_Store
+.directory

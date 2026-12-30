@@ -8,7 +8,7 @@ echo "=== Starter gitsync på $HOSTNAME [$TIDSSTEMPEL] ==="
 REPOS=(
   "$HOME/GitHub/<owner>/Wils-Linux-Legacy"
   "$HOME/GitHub/<owner>/Warlord-Logs-Public"
-  "$HOME/GitHub/<owner>/Warlord-Logs-Private"
+  "$HOME/GitHub/<owner>/<private-logs-repo>"
 )
 
 for REPO_DIR in "${REPOS[@]}"; do
