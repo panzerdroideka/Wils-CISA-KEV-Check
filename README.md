@@ -1,6 +1,6 @@
 # Wils-CISA-KEV-Check
 
-Lettvekts sikkerhetsskanning for **WARLORD** (`Ubuntu 26.04.1 LTS resolute`, kjerne `6.18.34-tkg--wils-v2.0`) med både **KEV** (CISA KEV) og **CEV** (lokal sårbarhets- og avklaringsflyt mot Ubuntu Security API).
+Lettvekts sikkerhetsskanning for **WARLORD** (`Ubuntu 26.04.1 LTS resolute`, kjerne `6.18.34-tkg--wils-v2.0`) med både **KEV** (CISA KEV) og **CVE** (lokal sårbarhets- og avklaringsflyt mot Ubuntu Security API).
 
 ## Innhold i repoet
 - `warlord-kev-sync.sh`: Henter CISA KEV JSON, sjekker pakker og skriver `KEV-REPORT-YYYY-MM-DD.md`.
