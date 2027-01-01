@@ -1,14 +1,24 @@
 # Wils-CISA-KEV-Check
 
-Lettvektig Linux-sikkerhetsskanning mot CISA KEV-katalogen med system-posture, lokal avklaringsfil (`reviewed.json`), rene Markdown-rapporter og trygg Git-synkronisering.
+Lettvekts sikkerhetsskanning for **WARLORD** (`Ubuntu 26.04.1 LTS resolute`, kjerne `6.18.34-tkg--wils-v2.0`) med både **KEV** (CISA KEV) og **CEV** (lokal sårbarhets- og avklaringsflyt mot Ubuntu Security API).
 
 ## Innhold i repoet
-* `warlord-kev-sync.sh` – henter CISA KEV JSON, sjekker pakker og skriver `KEV-REPORT-YYYY-MM-DD.md` (bruker `KEV_OUT` eller `$HOME/kev-reports`).
-* `warlord-posture.sh` – skriver ut kompakt telemetri for kjerne, SSH, `linger`, omstartbehov, rotfilsystem, kernel mitigations, lyttende porter og UFW.
-* `gitsync.sh` – synkroniserer Git-repositorier (`fetch` → `commit` → `pull --rebase --autostash` → `push` → `Siste commit`).
-* `examples/reviewed.example.json` – eksempel på avklarte CVE-er til `$HOME/.local/share/warlord-kev/reviewed.json`.
-* `examples/bashrc-kevcheck.sh` – eksempel på `kevcheck()`-funksjon for `~/.bashrc` med SHA-256-sjekk, farget `Notes:` og 90-dagers aldersvarsel.
-* `.gitignore` – holder `*.bak.*`, `*.sha256`, `reviewed.json`, `KEV-REPORT-*.md` og `.directory` utenfor.
+- `warlord-kev-sync.sh`: Henter CISA KEV JSON, sjekker pakker og skriver `KEV-REPORT-YYYY-MM-DD.md`.
+- `warlord-cve-scan.py`: Live oppslag mot Ubuntu Security API (`resolute`, fail-closed), verifisering av `VENTER_SIKRING`, atomisk lagring av `reviewed-cve.json` og rapportgenerering.
+- `warlord-posture.sh`: Samler kjerne, tjenester, `reboot_required`, `ufw` og hvelvstatus.
+- `gitsync.sh`: Synkroniserer tilknyttede Git-repoer.
+- `examples/`: Eksempellister (bl.a. `cve-liste.example.txt`).
+
+## CEV-bruk (`cvecheck`)
+- Standard skann og rapport: `cvecheck`
+- Stage tiltak (`VENTER_SIKRING`):
+  `python3 /home/wils/GitHub/panzerdroideka/Wils-CISA-KEV-Check/warlord-cve-scan.py --stage <CVE-ID> <type> <mål> [min_ver] [tiltak] [require_reboot]`
+- Angre staging (`UAVKLART`):
+  `python3 /home/wils/GitHub/panzerdroideka/Wils-CISA-KEV-Check/warlord-cve-scan.py --unstage <CVE-ID> [notat]`
+
+## Stier og lagring
+- **Rapporter:** `Warlord-Logs-Public/security/kev/` og `Warlord-Logs-Public/security/cev/`
+- **Lokal state og kandidatliste:** `~/.local/share/warlord-cve/reviewed-cve.json` og `~/.local/share/warlord-cve/cve-liste.txt` (holdes utenfor Git)
 
 ## Hurtigstart
 1. Kopier `warlord-kev-sync.sh` og `warlord-posture.sh` til `/usr/local/bin/` og gjør dem kjørbare (`sudo chmod +x`).
