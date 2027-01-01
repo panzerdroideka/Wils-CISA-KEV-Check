@@ -25,3 +25,13 @@ Lettvekts sikkerhetsskanning for **WARLORD** (`Ubuntu 26.04.1 LTS resolute`, kje
 2. Tilpass `KEV_OUT` (eller `OUT`), overvåkede pakker og brukernavn for `linger`.
 3. Opprett `$HOME/.local/share/warlord-kev/reviewed.json` med utgangspunkt i `examples/reviewed.example.json`.
 4. Legg inn `kevcheck()` fra `examples/bashrc-kevcheck.sh` i `~/.bashrc` og kjør `source ~/.bashrc`.
+
+## 🗓 Ukentlig primærkilde-rutine (USN & lore.kernel.org)
+
+- **Status:** Manuell, lav-støy leserutine (ingen endring i `cvecheck`, `kevcheck` eller F1-hvelv)
+- **Målmaskin:** `WARLORD` (`Ubuntu 26.04.1 LTS resolute`, kjerne `6.18.34-tkg--wils-v2.0`)
+- **Ubuntu Security Notices (USN — handlingsfilter):** `https://ubuntu.com/security/notices/rss.xml` — filtrer på `resolute` og pakker i bruk (`openssh-server`, `openssl`, `curl`, `systemd`, `mesa-vulkan-drivers`, `falkon`, `kdeconnect`).
+- **Kernel CVE (`lore.kernel.org` — kjerne-radar):** `https://lore.kernel.org/linux-cve-announce/` — følg `6.18`-linjen og relevante undersystemer (Btrfs, `amdgpu`, nettverk).
+- **Ved ingen treff:** Ingen endring, ingen commit.
+- **Ved treff på `resolute`-pakke:** `pug` → `rep`/`apt` → `vug` → `kevcheck` → `cvecheck` → `gitsync` → `warlord_check`.
+- **Ved treff på `6.18`-kjerne:** Legg CVE-ID i `/home/wils/.local/share/warlord-cve/cve-liste.txt` for vurdering ved neste TKG-bygg.
