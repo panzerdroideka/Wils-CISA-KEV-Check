@@ -9,7 +9,7 @@ Lettvekts sikkerhetsskanning for **WARLORD** (`Ubuntu 26.04.1 LTS resolute`, kje
 - `gitsync.sh`: Synkroniserer tilknyttede Git-repoer.
 - `examples/`: Eksempellister (bl.a. `cve-liste.example.txt`).
 
-## CEV-bruk (`cvecheck`)
+## CVE-bruk (`cvecheck`)
 - Standard skann og rapport: `cvecheck`
 - Stage tiltak (`VENTER_SIKRING`):
   `python3 /home/wils/GitHub/panzerdroideka/Wils-CISA-KEV-Check/warlord-cve-scan.py --stage <CVE-ID> <type> <mål> [min_ver] [tiltak] [require_reboot]`
